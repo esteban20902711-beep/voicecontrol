@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+faster-whisper>=1.0.0
+pycaw>=20240210
+comtypes>=1.4
+pyautogui>=0.9.54
+pyperclip>=1.8
+cryptography>=42.0
+qrcode>=7.4
