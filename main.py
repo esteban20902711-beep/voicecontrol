@@ -34,7 +34,7 @@ def main():
         CFG["model"] = args.model
 
     cert_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "certs")
-    certs.ensure_certificate(cert_dir)
+    cert_path, key_path = certs.ensure_certificate(cert_dir)
     ip = certs.local_ip()
 
     print(BANNER)
@@ -59,13 +59,12 @@ def main():
     except Exception:
         pass
 
-    ssl_ctx = certs.ssl_context(cert_dir)
     uvicorn.run(
         "server.app:app",
         host="0.0.0.0",
         port=args.port,
-        ssl_certfile=ssl_ctx.certfile,
-        ssl_keyfile=ssl_ctx.keyfile,
+        ssl_certfile=cert_path,
+        ssl_keyfile=key_path,
         log_level="info",
     )
 

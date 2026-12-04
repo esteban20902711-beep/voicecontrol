@@ -2,12 +2,12 @@
 REM Demarrage de Voice Control PC
 cd /d "%~dp0"
 
-if not exist venv (
-    echo [ERREUR] Environnement absent. Lancez install.bat d'abord.
+if not exist venv\Scripts\python.exe (
+    echo [ERREUR] Environnement virtuel absent ou incomplet.
+    echo Lancez install.bat d'abord ^(double-clic^), puis reessayez.
     pause
     exit /b 1
 )
 
-call venv\Scripts\activate.bat
-python main.py
+venv\Scripts\python.exe main.py
 pause

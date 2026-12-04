@@ -9,7 +9,6 @@ import datetime
 import ipaddress
 import os
 import socket
-import ssl
 
 
 def local_ip():
@@ -74,10 +73,3 @@ def ensure_certificate(cert_dir):
         f.write(cert.public_bytes(serialization.Encoding.PEM))
 
     return cert_path, key_path
-
-
-def ssl_context(cert_dir):
-    cert_path, key_path = ensure_certificate(cert_dir)
-    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-    ctx.load_cert_chain(cert_path, key_path)
-    return ctx
